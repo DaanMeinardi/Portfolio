@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Title | Daan Meinardi</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #e0e0e0;
+            --frame: 50px;
+        }
+
+        /* The "Floating" Frame Effect */
+        html { background-color: #000; min-height: 100vh; }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            text-transform: uppercase;
+            min-height: calc(100vh - (var(--frame) * 2));
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        header a { text-decoration: none; color: inherit; }
+
+        /* Project Hero */
+        .project-hero {
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-category {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin: 0;
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        /* Main Image/Media - Matches Fable Style */
+        .project-main-image {
+            width: 50%;
+            height: auto;
+            display: block;
+            margin: 40px auto; 
+            object-fit: contain;
+        }
+
+        /* Description Grid */
+        .project-details {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            padding: 60px 40px;
+            border-top: 1px solid var(--border); /* Visual flow divider */
+            border-bottom: 1px solid var(--border);
+            gap: 40px;
+        }
+
+        .details-sidebar div {
+            margin-bottom: 30px;
+        }
+
+        .label {
+            font-size: 10px;
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .description-content {
+            text-transform: none; 
+            font-size: 1.2rem;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+
+        /* Gallery Grid Style */
+        .project-gallery {
+            padding: 60px 40px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-item {
+            background: #f9f9f9; 
+            aspect-ratio: 4/3; 
+            border: 1px solid var(--border); 
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Footer / Back Link */
+        .project-footer {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover { opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .project-details { grid-template-columns: 1fr; }
+            .project-main-image { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">Daan Meinardi</a></div>
+        <nav style="display:flex; gap:20px;">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html#works">WORKS</a>
+            <a href="contact.html">GET IN TOUCH —</a>
+        </nav>
+    </header>
+
+    <section class="project-hero">
+        <span class="project-category">YEAR 2 PROJECT // CREATIVE TECHNOLOGY</span>
+        <h1>ART & IMPACT</h1>
+    </section>
+
+    <img src="ART IMAGES/WhatsApp Image 2025-07-01 at 14.33.02.jpeg" alt="Project Visual" class="project-main-image">
+
+    <section class="project-details">
+        <div class="details-sidebar">
+            <div>
+                <span class="label">ROLE</span>
+                <span class="value">Design, Ideation, Coding</span>
+            </div>
+            <div>
+                <span class="label">TOOLS</span>
+                <span class="value">Arduino, Python </span>
+            </div>
+            <div>
+                <span class="label">MODULE</span>
+                <span class="value">ART & IMPACT - Year 1</span>
+            </div>
+        </div>
+        
+        <div class="description-content">
+            <p>
+                In this project the goal was to create an interactive art piece that has an impact on the audience. The piece should be able to evoke emotions, provoke thoughts, or inspire action. 
+                M
+
+            </p>
+
+            <h3 style="margin-top: 40px; font-weight: 800;">PROCESS DEVELOPMENT</h3>
+            <p>Describe your design journey and iterations:</p>
+            
+            <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                <li style="margin-bottom: 15px;"><strong>Step 1:</strong> Detail of the first phase of the project.</li>
+                <li style="margin-bottom: 15px;"><strong>Step 2:</strong> Detail of the hardware or software development.</li>
+                <li style="margin-bottom: 15px;"><strong>Step 3:</strong> Final implementation or testing phase.</li>
+            </ul>
+
+            <h3 style="margin-top: 40px; font-weight: 800;">REFLECTION</h3>
+            <p>
+                Share your takeaways, what you would change, and what you learned from the experience.
+            </p>
+        </div>
+    </section>
+
+    <section class="project-gallery">
+        <div class="gallery-item">
+            <img src="ART IMAGES/WhatsApp Image 2025-06-30 at 14.12.29.jpeg" alt="Process 1">
+        </div>
+        <div class="gallery-item">
+            <img src="ART IMAGES/WhatsApp Image 2025-06-30 at 14.12.27.jpeg" alt="Process 2">
+        </div>
+        <div class="gallery-item">
+            <img src="ART IMAGES/WhatsApp Image 2025-06-30 at 15.54.05.jpeg" alt="Process 3">
+        </div>
+        <div class="gallery-item">
+            <img src="ART IMAGES/WhatsApp Image 2025-07-01 at 13.14.42.jpeg" alt="Process 4">
+        </div>
+    </section>
+
+    <footer class="project-footer">
+        <a href="index.html" class="back-link">← BACK TO INDEX</a>
+    </footer>
+
+</body>
+</html>

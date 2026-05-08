@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Narrative</title>
+    <style>
+        :root {
+            --bg: #ffffff; /* Slightly off-white/cream like the inspo */
+            --text: #000000;
+            --frame: 50px;
+        }
+
+        html { background-color: #000; min-height: 100vh; }
+
+        body { 
+        margin: var(--frame); 
+        font-family: 'Inter', sans-serif; 
+        background-color: var(--bg); 
+        color: var(--text); 
+        min-height: calc(100vh - (var(--frame) * 2));
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 40px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+        /* Collage Header Section */
+        .about-hero {
+            position: relative;
+            padding: 100px 40px;
+            text-align: center;
+            overflow: visible;
+        }
+
+        .huge-title {
+            font-size: clamp(5rem, 18vw, 15rem);
+            font-weight: 900;
+            letter-spacing: -5px;
+            margin: 0;
+            line-height: 0.8;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Floating Collage Images */
+        .float-img {
+            position: absolute;
+            object-fit: cover;
+            background: #ddd;
+            z-index: 3;
+        }
+
+        .img-1 { width: 120px; height: 80px; top: 10%; right: 15%; } /* Small top right */
+        .img-2 { width: 80px; height: 100px; bottom: -20px; left: 40%; } /* Overlapping text */
+        .img-3 { width: 100px; height: 120px; top: 50%; left: 10%; } /* Mid left */
+
+        /* Text Content Sections */
+        .content-block {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .intro-text {
+            font-size: 2.2rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+        }
+
+        .secondary-block {
+            display: grid;
+            grid-template-columns: 2fr -1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .main-visual {
+            width: 100%;
+            height: auto;
+        }
+
+        .column-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .huge-title { letter-spacing: -2px; }
+            .secondary-block { grid-template-columns: 1fr; }
+            .float-img { display: none; } /* Hide collage on tiny screens for legibility */
+        }
+        .huge-title {
+              font-size: clamp(5rem, 18vw, 15rem);
+              font-weight: 900;
+              letter-spacing: -5px;
+              margin: 0;
+              line-height: 0.75; /* Tightened line height for the overlap */
+              z-index: 2;
+              position: relative;
+              text-align: left; /* Aligning left makes the "fall" more dramatic */
+              padding-left: 10%;
+          }
+
+          .falling-text {
+              display: inline-block;
+              transform: translate(600px, 20px) rotate(0deg); /* Moves it right and down */
+              opacity: 0.9; /* Slight opacity difference makes it feel "disconnected" */
+          }
+
+          /* Adjusting the floating images to interact with the new title layout */
+          .img-2 { 
+              width: 120px; 
+              height: 150px; 
+              bottom: -40px; 
+              left: 45%; 
+              z-index: 4; /* Sits on top of the 'ME' */
+          }
+    </style>
+</head>
+<body>
+
+  <header>
+    <div>
+        <a href="index.html" style="text-decoration:none; color:inherit;">Daan Meinardi</a>
+    </div>
+    <nav style="display:flex; gap:20px;">
+        <a href="index.html" style="text-decoration:none; color:inherit;">WORKS</a>
+        <a href="contact.html" style="text-decoration:none; color:inherit;">CONTACT</a>
+    </nav>
+</header>
+
+<section class="about-hero">
+    <img src="About Images/Bike.JPG" class="float-img img-1" alt="">
+    <img src="About Images/Vulcano.JPG" class="float-img img-2" alt="">
+    
+    <h1 class="huge-title">
+        ABOUT <br> 
+        <span class="falling-text">ME</span>
+    </h1>
+    
+    <img src="About Images/Surf.JPG" class="float-img img-3" alt="">
+</section>
+
+    <div class="content-block">
+        <p class="intro-text">
+          I am a disciplined, high-energy professional driven by a competitive sports background and a passion for personal growth. From coaching E-Foiling to instructing skiing abroad, I’ve built my work ethic on the belief that motivation builds discipline, and discipline fuels progress. I thrive in collaborative environments where positive energy boosts team output and serves a larger purpose. Combining my technical "CreaTe" skills with an ambitious mindset, I am eager to deliver impactful work that helps shape a better future.
+          
+        </p>
+
+        <div class="secondary-block">
+            <img src="About Images/Nature_portrait.JPG" class="main-visual" alt="Portrait">
+            
+            <div class="column-text">
+                <p></p>
+                <p style="margin-top:20px;"></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

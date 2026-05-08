@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Narrative</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --frame: 50px;
+        }
+
+        html { background-color: #000; min-height: 100vh; overflow: hidden; }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            background-color: var(--bg); 
+            height: calc(100vh - (var(--frame) * 2));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: absolute;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between;
+            padding: 20px 40px; box-sizing: border-box;
+            font-size: 12px; font-weight:normal; z-index: 100;
+        }
+
+        /* Container for the 3 slots */
+        .dashboard {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 1200px;
+            height: 400px;
+            transform-style: preserve-3d;
+        }
+
+        .slot-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+            transform-style: preserve-3d;
+        }
+
+        .slot-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 200px;
+            opacity: 0.5;
+        }
+
+        .ring {
+            position: relative;
+            width: 100%;
+            height: 40px;
+            transform-style: preserve-3d;
+            cursor: grab;
+        }
+
+        /* Distinct speeds for each reel for a more dynamic look */
+        .ring.linkedin { animation: fastStart 1.5s forwards, slowSpin 20s linear infinite 1.5s; }
+        .ring.email    { animation: fastStart 1.7s forwards, slowSpin 25s linear infinite 1.7s; }
+        .ring.phone    { animation: fastStart 1.9s forwards, slowSpin 22s linear infinite 1.9s; }
+
+        .ring:active { animation-play-state: paused; cursor: grabbing; }
+
+        .reel-link {
+            position: absolute;
+            left: 0; right: 0;
+            text-align: center;
+            text-decoration: none;
+            color: #000;
+            font-size: clamp(1rem, 2vw, 1.5rem); /* Smaller font for triple layout */
+            font-weight: 700;
+            letter-spacing: -1px;
+            backface-visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .reel-link:hover { opacity: 0.4; }
+
+        @keyframes fastStart {
+            from { transform: rotateX(0deg); }
+            to { transform: rotateX(-360deg); }
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotateX(0deg); }
+            to { transform: rotateX(-360deg); }
+        }
+
+        .cta {
+            position: absolute;
+            bottom: 40px;
+            font-size: 11px;
+            font-weight: bold;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            :root { --frame: 20px; }
+            .dashboard { flex-direction: column; height: auto; gap: 100px; }
+            .slot-column { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div><a href="index.html" style="text-decoration:none; color:inherit;">Daan Meinardi</a></div>
+        <nav style="display:flex; gap:20px;">
+            <a href="about.html" style="text-decoration:none; color:inherit;">ABOUT</a>
+            <a href="index.html" style="text-decoration:none; color:inherit;">WORKS</a>
+            <a href="contact.html" style="text-decoration:none; color:inherit;">CONTACT</a>
+        </nav>
+    </header>
+
+    <div class="dashboard">
+        <div class="slot-column">
+            <span class="slot-label">LINKED IN</span>
+            <div id="ring-li" class="ring linkedin"></div>
+        </div>
+
+        <div class="slot-column">
+            <span class="slot-label">MAIL</span>
+            <div id="ring-em" class="ring email"></div>
+        </div>
+
+        <div class="slot-column">
+            <span class="slot-label">PHONE</span>
+            <div id="ring-ph" class="ring phone"></div>
+        </div>
+    </div>
+
+    <div class="cta">INTERACT WITH ANY WHEEL</div>
+
+    <script>
+        const radius = 180; // Smaller radius for smaller wheels
+        const totalLinks = 12;
+
+        function createReel(elementId, text, link) {
+            const container = document.getElementById(elementId);
+            for (let i = 0; i < totalLinks; i++) {
+                const a = document.createElement('a');
+                a.href = link;
+                a.className = 'reel-link';
+                a.innerText = text;
+                const angle = i * (360 / totalLinks);
+                a.style.transform = `rotateX(${angle}deg) translateZ(${radius}px)`;
+                container.appendChild(a);
+            }
+        }
+
+        // Initialize the three wheels
+        createReel('ring-li', 'LINKEDIN ↗', 'https://linkedin.com/in/yourprofile');
+        createReel('ring-em', 'daan@meinardi.nu', 'mailto:daan@meinardi.nu');
+        createReel('ring-ph', '+31620714940', 'tel:+31620714940');
+    </script>
+</body>
+</html>

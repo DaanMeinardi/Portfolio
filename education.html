@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | Daan Meinardi</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #e0e0e0;
+            --frame: 50px;
+        }
+
+        html { background-color: #000; min-height: 100vh; }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            text-transform: uppercase;
+            min-height: calc(100vh - (var(--frame) * 2));
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        header a { text-decoration: none; color: inherit; }
+
+        .edu-hero {
+            padding: 80px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 { font-size: clamp(3rem, 10vw, 8rem); margin: 0; font-weight: 800; letter-spacing: -2px; line-height: 0.9; }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .module-item {
+            padding: 60px 40px;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .module-item:nth-child(2n) { border-right: none; }
+
+        .mod-num { font-size: 10px; opacity: 0.5; display: block; margin-bottom: 10px; }
+        .mod-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; display: block; line-height: 1.1; }
+        .mod-desc { 
+            text-transform: none; 
+            font-size: 15px; 
+            line-height: 1.6; 
+            opacity: 0.7; 
+            letter-spacing: 0;
+            max-width: 400px;
+        }
+
+        footer { padding: 80px 40px; text-align: center; }
+        .back-link { font-size: 1.2rem; font-weight: 800; text-decoration: none; color: inherit; }
+
+        /* Highlighted Courses Styling */
+        .courses-section {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            padding: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 { font-size: 14px; letter-spacing: 2px; margin: 0; }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .course-card {
+            padding: 40px;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Remove bottom border from the last row if you want a cleaner look */
+        .course-card:nth-last-child(-n+3) { border-bottom: none; }
+        .course-card:nth-child(3n) { border-right: none; }
+
+        .course-cat { 
+            font-size: 9px; 
+            opacity: 0.5; 
+            display: block; 
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .course-name { 
+            font-size: 1.1rem; 
+            font-weight: 800; 
+            display: block; 
+            margin-bottom: 10px;
+        }
+
+        .course-detail { 
+            text-transform: none; 
+            font-size: 13px; 
+            line-height: 1.4; 
+            opacity: 0.7; 
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .course-grid { grid-template-columns: repeat(2, 1fr); }
+            .course-card:nth-child(3n) { border-right: 1px solid var(--border); }
+            .course-card:nth-child(2n) { border-right: none; }
+        }
+
+        @media (max-width: 600px) {
+            .course-grid { grid-template-columns: 1fr; }
+            .course-card { border-right: none; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .module-grid { grid-template-columns: 1fr; }
+            .module-item { border-right: none; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">Daan Meinardi</a></div>
+        <nav><a href="index.html">BACK TO WORK</a></nav>
+    </header>
+
+    <section class="edu-hero">
+        <span style="font-size: 12px; opacity: 0.5; margin-bottom: 20px; display: block;">University of Twente & Vrije Universiteit Amsterdam</span>
+        <h1>CREATE <br>Study program</h1>
+    </section>
+
+    <div class="module-grid">
+        <div class="module-item">
+            <span class="mod-num">M01</span>
+            <span class="mod-title">Foundations of CreaTe</span>
+            <p class="mod-desc">This was my transition into the world of technical creation.
+               I started with the basics of computer science and mathematics, learning how to translate a simple idea into
+                functional code. It was less about the code itself and more about developing the discipline to solve problems
+                 one line at a time.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M02</span>
+            <span class="mod-title">Smart Environments</span>
+            <p class="mod-desc">This module introduced me to physical computing and the bridge between hardware and software. 
+              I spent my time working with sensors and electronics, learning how to make objects
+               in the real world respond to digital logic. It taught me the patience required to debug physical systems.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M03</span>
+            <span class="mod-title">Living and working tomorrow</span>
+            <p class="mod-desc">Here, the focus shifted toward the "why" behind technology. 
+              I practiced looking at things from a user's perspective, trying to understand how people actually
+               interact with new ideas. I learned how to move from a vague concept to a structured design that 
+               actually serves a purpose.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M04</span>
+            <span class="mod-title">Art, impact and technology</span>
+            <p class="mod-desc">Working on a project for the GOGBOT festival was a lesson 
+              in coordination and creative execution. I helped build an interactive installation that combined
+               light, sound, and technology. It was my first experience seeing how technical work can 
+               create a real, physical impact on an audience.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M05</span>
+            <span class="mod-title">Humane by Design</span>
+            <p class="mod-desc">In this specialization at VU Amsterdam, I stepped back from the technical "how" to 
+              focus on the ethical "why." I explored the societal consequences of technology, learning to 
+              design systems that respect human well-being and autonomy. It taught me that my responsibility as a 
+              creator goes beyond functionality; it’s about ensuring technology remains a tool for good.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M06</span>
+            <span class="mod-title">Interaction Design</span>
+            <p class="mod-desc">This module taught me the importance of the human element in technology.
+               I spent a lot of time prototyping and testing interfaces, learning that a system is only as good as
+                its usability. It helped me develop a more critical eye for how people experience digital tools and
+                 how to refine that experience through constant testing.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M07</span>
+            <span class="mod-title">Hands on AI</span>
+            <p class="mod-desc">I spent this module exploring the practical side of Artificial Intelligence.
+               Using Python, I learned how to implement machine learning models into my own projects.
+                It wasn't about the hype of AI, but about understanding it as a functional tool for
+                 recognizing patterns and making systems smarter and more adaptive.
+            </p>
+        </div>
+
+        <div class="module-item">
+            <span class="mod-num">M08</span>
+            <span class="mod-title">Data: from source to senses</span>
+            <p class="mod-desc">In this final module, I worked on "Hybrid Worlds," learning how to take abstract data
+               and give it a physical presence. I practiced the skill of data visualization, 
+               figuring out how to present complex information in a way that is sensory, tangible, and easy for
+                others to understand.
+            </p>
+        </div>
+
+        </div>
+
+        <section class="courses-section">
+          <div class="section-header">
+              <h2>Relevant Courses</h2>
+          </div>
+          <div class="course-grid">
+              <div class="course-card">
+                  <span class="course-cat">Design</span>
+                  <span class="course-name">Human Centered Design</span>
+                  <p class="course-detail">Designing with a user first mindset, combining ethics and HBD values.</p>
+              </div>
+              <div class="course-card">
+                  <span class="course-cat">Design</span>
+                  <span class="course-name">Design For Experience</span>
+                  <p class="course-detail">Designing products that are vivdly experiencable and touch on multiple senses.</p>
+              </div>
+              <div class="course-card">
+                  <span class="course-cat">Math</span>
+                  <span class="course-name">Statistics</span>
+                  <p class="course-detail">A good level of statistics skills that are used in all kinds of data science.</p>
+              </div>
+              <div class="course-card">
+                  <span class="course-cat">AI</span>
+                  <span class="course-name">AI Theory</span>
+                  <p class="course-detail">A course on how AI has come to what it is today and how it works, focussing on the backend of models</p>
+              </div>
+              <div class="course-card">
+                  <span class="course-cat">AI</span>
+                  <span class="course-name">AI Ethics</span>
+                  <p class="course-detail">How to responsibly use AI in academic and professional work and understand the risks of wrong AI usage</p>
+              </div>
+              <div class="course-card">
+                  <span class="course-cat">AI</span>
+                  <span class="course-name">Programming For AI</span>
+                  <p class="course-detail">The backbone of AI models and how to make an interactive product with AI implementation</p>
+              </div>
+          </div>
+      </section>
+
+    <footer>
+        <a href="index.html" class="back-link">← RETURN TO INDEX</a>
+    </footer>
+
+</body>
+</html>

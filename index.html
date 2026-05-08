@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Home</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #e0e0e0;
+            --frame: 50px; /* Adjust this for the border thickness */
+        }
+
+        /* The "Floating" Frame Effect */
+        html {
+            background-color: #000; /* The black ring */
+            min-height: 100vh;
+        }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            text-transform: uppercase;
+            min-height: calc(100vh - (var(--frame) * 2));
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            margin-left: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: clamp(4rem, 12vw, 10rem);
+            margin: 0;
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .info-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 15px 40px;
+            font-size: 11px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Project List */
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s ease, color 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-item:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .project-item h2 { font-size: 2.5rem; margin: 0; }
+        .category { font-size: 10px; opacity: 0.6; }
+
+        .main-image {
+            width: 100%;
+            height: 80vh;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+        .project-item p {
+            text-transform: none;
+            letter-spacing: 0;
+            line-height: 1.6;
+        }
+
+        /* Prevent hovering on Education items if you don't want them to turn black/white */
+        .project-item[style*="cursor: default"]:hover {
+            background: transparent;
+            color: inherit;
+        }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .info-bar { grid-template-columns: 1fr; gap: 10px; }
+            .project-item h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html"></a> Daan Meinardi</div>
+        <nav>
+            <a href="about.html">ABOUT</a>
+            <a href="index.html#works">WORKS</a>
+            <a href="contact.html">GET IN TOUCH —</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Portfolio</h1>
+    </section>
+
+    <div class="info-bar">
+        <div>CREATIVE TECHNOLOGIST</div>
+        <div>BASED IN AMSTERDAM</div>
+        <div style="text-align: right;">2 YEARS OF EXPERIENCE</div>
+    </div>
+
+    <img src="Index Images/Draft image 2.png" alt="Cover" class="main-image">
+
+    <div id="works" class="project-list">
+      <a href="Project_Fable_M5.html" class="project-item">
+          <h2>VOICE ASSISTANT TOOL</h2>
+          <span class="category">Year 2 project</span>
+      </a>
+      <a href="Project_Car_M7.html" class="project-item">
+          <h2>SELF DRIVING CAR</h2>
+          <span class="category">Year 2 project</span>
+      </a>
+      <a href="Project_Dortmund_M3.html" class="project-item">
+          <h2>Interactive Puzzle</h2>
+          <span class="category">YEAR 1 PROJECT</span>
+      </a>
+      
+
+      <a href="education.html" class="project-item" style="border-top: 4px solid #000; margin-top: 20px;">
+          <h2>EDUCATION & MODULES</h2>
+          <span class="category">BSc Creative Technology</span>
+      </a>
+  </div>
+
+</body>
+</html>

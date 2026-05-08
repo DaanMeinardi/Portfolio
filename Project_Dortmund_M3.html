@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Title | Daan Meinardi</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #e0e0e0;
+            --frame: 50px;
+        }
+
+        /* The "Floating" Frame Effect */
+        html { background-color: #000; min-height: 100vh; }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            text-transform: uppercase;
+            min-height: calc(100vh - (var(--frame) * 2));
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        header a { text-decoration: none; color: inherit; }
+
+        /* Project Hero */
+        .project-hero {
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-category {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin: 0;
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        /* Main Image/Media - Matches Fable Style */
+        .project-main-image {
+            width: 50%;
+            height: auto;
+            display: block;
+            margin: 40px auto; 
+            object-fit: contain;
+        }
+
+        /* Description Grid */
+        .project-details {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            padding: 60px 40px;
+            border-top: 1px solid var(--border); /* Visual flow divider */
+            border-bottom: 1px solid var(--border);
+            gap: 40px;
+        }
+
+        .details-sidebar div {
+            margin-bottom: 30px;
+        }
+
+        .label {
+            font-size: 10px;
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .description-content {
+            text-transform: none; 
+            font-size: 1.2rem;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+
+        /* Gallery Grid Style */
+        .project-gallery {
+            padding: 60px 40px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-item {
+            background: #f9f9f9; 
+            aspect-ratio:4/3; 
+            border: 1px solid var(--border); 
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Footer / Back Link */
+        .project-footer {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover { opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .project-details { grid-template-columns: 1fr; }
+            .project-main-image { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">Daan Meinardi</a></div>
+        <nav style="display:flex; gap:20px;">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html#works">WORKS</a>
+            <a href="contact.html">GET IN TOUCH —</a>
+        </nav>
+    </header>
+
+    <section class="project-hero">
+        <span class="project-category">YEAR 2 PROJECT // CREATIVE TECHNOLOGY</span>
+        <h1>Interactive Puzzle</h1>
+    </section>
+
+    <img src="Project Dortmund/WhatsApp Image 2025-04-06 at 20.45.43.jpeg" alt="Project Visual" class="project-main-image">
+
+    <section class="project-details">
+        <div class="details-sidebar">
+            <div>
+                <span class="label">ROLE</span>
+                <span class="value">Team leader, Frontend developer</span>
+            </div>
+            <div>
+                <span class="label">TOOLS</span>
+                <span class="value">Illustrator, Photoshop, Python</span>
+            </div>
+            <div>
+                <span class="label">MODULE</span>
+                <span class="value">Living and working tomorrow - Year 1</span>
+            </div>
+        </div>
+        
+        <div class="description-content">
+            <p>
+                The team I worked in was asked by an organization to help them make their event more interactive. The event is hosted in Dortmund and during one night a year the city is turned into a big scavenger hunt.
+                All previous puzzles have been just on paper, where you were allowed to cut, fold or manipulate the paper to find the solution. We wanted to make a puzzle that was more interactive and engaging, while still being in line with the spirit of the event.
+                We had meetings with the clients, brainstormed ideas and made prototypes. We decided to make a puzzle that was based on the idea of a "magic box". The box would have different compartments and hidden mechanisms that the players would have to figure out how to open in order to find the next clue.
+                
+            </p>
+
+            <h3 style="margin-top: 40px; font-weight: 800;">PROCESS DEVELOPMENT</h3>
+            <p>As any other project we start with ideation, but here it was a bit different since for the first time we had a client that we were creating for. We had meetings to deteremine what the client expected from us and wanted as a result.
+                
+            </p>
+            
+            <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                <li style="margin-bottom: 15px;"><strong>Project requirements:</strong> Client meetings and brainstorming</li>
+                <li style="margin-bottom: 15px;"><strong>Designing phase:</strong> Puzzle design and development</li>
+                <li style="margin-bottom: 15px;"><strong>Testing and feedback:</strong> Finishing the prototype and user testing</li>
+            </ul>
+
+            <h3 style="margin-top: 40px; font-weight: 800;">REFLECTION</h3>
+            <p>
+                It was very informative to work with a client and have to meet their expectations, while still trying to be creative and make something that we were proud of.
+                It was also a great experience to work in a team and learn how to collaborate and communicate effectively. We had to make sure that everyone was on the same page and that we were all working towards the same goal. 
+                Overall it was a great learning experience and I am proud of the final result we achieved. Much later we also heard that our project was used in the actual event and that it was well received by the participants, which was a great validation of our work.
+            </p>
+        </div>
+    </section>
+
+    <section class="project-gallery">
+      <div class="gallery-item">
+          <img src="Project Dortmund/WhatsApp Image 2025-04-08 at 10.05.51 (1).jpeg" alt="Process 1" style= "object-position:center top">
+      </div>
+
+      <div class="gallery-item">
+          <img src="Project Dortmund/WhatsApp Image 2025-04-08 at 10.05.52.jpeg" alt="Process 2" style="object-position: center bottom;">
+      </div>
+
+      <div class="gallery-item">
+          <img src="Project Dortmund/WhatsApp Image 2025-04-06 at 21.36.48.jpeg" alt="Process 3" style="object-position: center top;">
+      </div>
+
+      <div class="gallery-item">
+          <img src="Project Dortmund/WhatsApp Image 2025-04-08 at 12.49.32.jpeg" alt="Process 4" >
+      </div>
+  </section>
+    <footer class="project-footer">
+        <a href="index.html" class="back-link">← BACK TO START</a>
+    </footer>
+
+</body>
+</html>
