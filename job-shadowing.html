@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Shadowing | Daan Meinardi</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #e0e0e0;
+            --frame: 50px;
+        }
+
+        /* The "Floating" Frame Effect */
+        html { background-color: #000; min-height: 100vh; }
+
+        body { 
+            margin: var(--frame); 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            text-transform: uppercase;
+            min-height: calc(100vh - (var(--frame) * 2));
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        header a { text-decoration: none; color: inherit; }
+
+        /* Hero */
+        .project-hero {
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-category {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            margin: 0;
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        /* Single Text Block */
+        .content-section {
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .description-content {
+            text-transform: none; 
+            font-size: 1.2rem;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+            max-width: 750px;
+        }
+
+        .description-content p {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Image Placeholders Grid */
+        .project-gallery {
+            padding: 60px 40px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-item {
+            background: #f9f9f9; 
+            aspect-ratio: 4/3; 
+            border: 1px solid var(--border); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill
+        }
+
+        /* Footer / Back Link */
+        .project-footer {
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .back-link {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover { opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            :root { --frame: 15px; }
+            .project-hero, .content-section, .project-gallery { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">Daan Meinardi</a></div>
+        <nav style="display:flex; gap:20px;">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html#works">WORKS</a>
+            <a href="contact.html">GET IN TOUCH —</a>
+        </nav>
+    </header>
+
+    <section class="project-hero">
+        <span class="project-category">M06 CHALLENGE // INTERACTION DESIGN</span>
+        <h1>Job Shadowing</h1>
+    </section>
+
+    <section class="content-section">
+        <div class="description-content">
+            <p>
+              For my M6 job shadowing challenge, I spent a day with two VU-hosted startups at opposite ends of the spectrum: Beyond Bounds and Harmona.
+              At Beyond Bounds, co-founder Huib showed me how a physical 3D-printed lighting startup operates in production, including sitting in on a VC pitch with ASIF Ventures. Cashflow, inventory lock-up, and BV bureaucracy stood out most, alongside Huib’s reminder that traction takes longer than expected (around three years from idea to momentum) and that "freedom" comes with heavy decision-making pressure.
+              At Harmona, founder Saba walked me through building a type 2 diabetes self-care app grounded in clinically vetted sources and AI-assisted development in VSCode. Watching her intense drive and knowing type 1 diabetes personally through my dad, made the product hit home. Her advice was simple: stand behind your idea 110%, write down your "whys," and keep going.
+              
+            </p>
+            <p>
+              Comparing both ventures gave me a grounded view of early-stage entrepreneurship: Beyond Bounds highlighted the operational grit of physical goods and funding realities, while Harmona showed how domain expertise and modern tooling can turn a care gap into a real product.
+            </p>
+        </div>
+    </section>
+
+    <section class="project-gallery">
+        <div class="gallery-item">
+            <!-- Replace this text with <img src="your-image-1.jpg" alt="..."> -->
+            <img src="Job shadow images/harmona.PNG" alt="Harmona">
+        </div>
+        <div class="gallery-item">
+            <!-- Replace this text with <img src="your-image-2.jpg" alt="..."> -->
+            <img src="Job shadow images/lamp.png" alt="Lamp">
+        </div>
+        <div class="gallery-item">
+            <!-- Replace this text with <img src="your-image-3.jpg" alt="..."> -->
+            <img src="Job shadow images/shop.png" alt="Shop">
+        </div>
+    </section>
+
+    <footer class="project-footer">
+        <a href="education.html" class="back-link">← BACK TO EDUCATION</a>
+    </footer>
+
+</body>
+</html>

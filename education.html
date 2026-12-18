@@ -90,7 +90,6 @@
             border-bottom: 1px solid var(--border);
         }
 
-        /* Remove bottom border from the last row if you want a cleaner look */
         .course-card:nth-last-child(-n+3) { border-bottom: none; }
         .course-card:nth-child(3n) { border-right: none; }
 
@@ -117,6 +116,61 @@
             margin: 0;
         }
 
+        /* M6 Challenge Block Styling */
+        .challenge-section {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .challenge-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 40px;
+            text-decoration: none;
+            color: inherit;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .challenge-link:hover {
+            background-color: var(--text);
+            color: var(--bg);
+        }
+
+        .challenge-tag {
+            font-size: 10px;
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .challenge-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            display: block;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .challenge-desc {
+            text-transform: none;
+            font-size: 15px;
+            opacity: 0.7;
+            margin: 0;
+            max-width: 500px;
+        }
+
+        .challenge-arrow {
+            font-size: 2.5rem;
+            font-weight: 300;
+            transition: transform 0.25s ease;
+        }
+
+        .challenge-link:hover .challenge-arrow {
+            transform: translateX(8px);
+        }
+
         @media (max-width: 900px) {
             .course-grid { grid-template-columns: repeat(2, 1fr); }
             .course-card:nth-child(3n) { border-right: 1px solid var(--border); }
@@ -132,6 +186,7 @@
             :root { --frame: 15px; }
             .module-grid { grid-template-columns: 1fr; }
             .module-item { border-right: none; padding: 40px 20px; }
+            .challenge-link { padding: 40px 20px; flex-direction: column; align-items: flex-start; gap: 20px; }
         }
     </style>
 </head>
@@ -226,46 +281,56 @@
                 others to understand.
             </p>
         </div>
+    </div>
 
+    <section class="courses-section">
+        <div class="section-header">
+            <h2>Relevant Courses</h2>
         </div>
+        <div class="course-grid">
+            <div class="course-card">
+                <span class="course-cat">Design</span>
+                <span class="course-name">Human Centered Design</span>
+                <p class="course-detail">Designing with a user first mindset, combining ethics and HBD values.</p>
+            </div>
+            <div class="course-card">
+                <span class="course-cat">Design</span>
+                <span class="course-name">Design For Experience</span>
+                <p class="course-detail">Designing products that are vivdly experiencable and touch on multiple senses.</p>
+            </div>
+            <div class="course-card">
+                <span class="course-cat">Math</span>
+                <span class="course-name">Statistics</span>
+                <p class="course-detail">A good level of statistics skills that are used in all kinds of data science.</p>
+            </div>
+            <div class="course-card">
+                <span class="course-cat">AI</span>
+                <span class="course-name">AI Theory</span>
+                <p class="course-detail">A course on how AI has come to what it is today and how it works, focussing on the backend of models</p>
+            </div>
+            <div class="course-card">
+                <span class="course-cat">AI</span>
+                <span class="course-name">AI Ethics</span>
+                <p class="course-detail">How to responsibly use AI in academic and professional work and understand the risks of wrong AI usage</p>
+            </div>
+            <div class="course-card">
+                <span class="course-cat">AI</span>
+                <span class="course-name">Programming For AI</span>
+                <p class="course-detail">The backbone of AI models and how to make an interactive product with AI implementation</p>
+            </div>
+        </div>
+    </section>
 
-        <section class="courses-section">
-          <div class="section-header">
-              <h2>Relevant Courses</h2>
-          </div>
-          <div class="course-grid">
-              <div class="course-card">
-                  <span class="course-cat">Design</span>
-                  <span class="course-name">Human Centered Design</span>
-                  <p class="course-detail">Designing with a user first mindset, combining ethics and HBD values.</p>
-              </div>
-              <div class="course-card">
-                  <span class="course-cat">Design</span>
-                  <span class="course-name">Design For Experience</span>
-                  <p class="course-detail">Designing products that are vivdly experiencable and touch on multiple senses.</p>
-              </div>
-              <div class="course-card">
-                  <span class="course-cat">Math</span>
-                  <span class="course-name">Statistics</span>
-                  <p class="course-detail">A good level of statistics skills that are used in all kinds of data science.</p>
-              </div>
-              <div class="course-card">
-                  <span class="course-cat">AI</span>
-                  <span class="course-name">AI Theory</span>
-                  <p class="course-detail">A course on how AI has come to what it is today and how it works, focussing on the backend of models</p>
-              </div>
-              <div class="course-card">
-                  <span class="course-cat">AI</span>
-                  <span class="course-name">AI Ethics</span>
-                  <p class="course-detail">How to responsibly use AI in academic and professional work and understand the risks of wrong AI usage</p>
-              </div>
-              <div class="course-card">
-                  <span class="course-cat">AI</span>
-                  <span class="course-name">Programming For AI</span>
-                  <p class="course-detail">The backbone of AI models and how to make an interactive product with AI implementation</p>
-              </div>
-          </div>
-      </section>
+    <section class="challenge-section">
+        <a href="job-shadowing.html" class="challenge-link">
+            <div>
+                <span class="challenge-tag">M06 Challenge</span>
+                <span class="challenge-title">Job Shadowing</span>
+                <p class="challenge-desc">Read more about my M06 Interaction Design challenge and experience.</p>
+            </div>
+            <span class="challenge-arrow">→</span>
+        </a>
+    </section>
 
     <footer>
         <a href="index.html" class="back-link">← RETURN TO INDEX</a>
